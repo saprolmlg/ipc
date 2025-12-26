@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insan Peduli Catur (IPC) Kabupaten Malang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body background="">
+
+    <nav class="top-nav">
+        <div class="container-nav">
+            <div class="menu-links">
+                <!-- <a href="#" class="active">BERANDA</a> -->
+                <a href="javascript:void(0)" onclick="loadContent('visi-misi.html')">PROFIL</a>               
+                <!-- <a href="#berita">BERITA DAN UPDATE</a> -->
+                <a href="javascript:void(0)" onclick="loadContent('galeri.html')">GALERI</a>
+                <a href="javascript:void(0)" onclick="loadContent('kontak.html')">KONTAK KAMI</a>
+            </div>
+            <!-- <div class="search-box">
+                <input type="text" placeholder="KETIK SESUATU..">
+                <button><i class="fas fa-search"></i></button>
+            </div> -->
+        </div>
+    </nav>
+
+    <div class="running-text">
+        <marquee>Info Update: Selamat Ulang Tahun ke-II IPC Kabupaten Malang! - Pendaftaran Turnamen Bulanan telah dibuka - Hubungi Sekretariat untuk informasi lebih lanjut.</marquee>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+        <div class="header-left">
+            <a href="javascript:void(0)" onclick="loadContent('beritautama.html')" style="text-decoration: none; display: flex; align-items: center; gap: 20px;">
+                <img src="logoipc.png" class="logo-img" alt="Logo IPC">
+                <div class="brand-info">
+                    <h1>IPC KABUPATEN MALANG</h1>
+                    <p class="slogan">Insan Peduli Catur</p>
+                    <p class="address">Sekretariat: Jl. Sriwangi, Kec. Tajinan, Kab. Malang</p>
+                </div>
+            </a>
+        </div>
+            <div class="header-right">
+                <div class="social-icons">
+                    <a href="#" class="icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="icon youtube"><i class="fab fa-youtube"></i></a>
+                    <!-- <a href="#" class="icon email"><i class="fas fa-envelope"></i></a> -->
+                    <!-- <a href="#" class="icon rss"><i class="fas fa-rss"></i></a> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+        <main class="main-portal">
+            <div class="container-wide">
+                <div class="portal-grid">
+                    
+                <aside class="sidebar-left">
+                    <div class="widget">
+                        <h3>Menu Utama</h3>
+                        <ul>
+                            <li><a href="javascript:void(0)" onclick="tampilkanKonten('beranda')"><i class="fas fa-chevron-right"></i> Artikel dan Berita </a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('strukturorganisasi.html')"><i class="fas fa-chevron-right"></i> Struktur Organisasi</a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('daftar-anggota.html')"><i class="fas fa-chevron-right"></i> Daftar Anggota</a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('jadwalturnamen.html')"><i class="fas fa-chevron-right"></i> Jadwal Turnamen</a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('edukasi.html')"><i class="fas fa-chevron-right"></i> Edukasi Catur</a></li>
+                            
+                        </ul>
+                    </div>
+                </aside>
+
+
+                <section class="content-center" id="area-konten-tengah">
+
+    </section>
+
+
+                    <aside class="sidebar-right">
+                        <div class="widget">
+                            <h3>Sponsor Utama</h3>
+                            <div class="sponsor-box">
+                                <img src="younglawyer.png" alt="Logo Mili Rejeki" class="sponsor-img">
+                                <p> </p>
+                            </div>
+                            <div class="sponsor-box">
+                                <img src="milirejeki.png" alt="Logo Mili Rejeki" class="sponsor-img">
+                                <p> </p>
+                            </div>
+                        </div>
+                        
+
+                    </aside>
+
+                </div>
+            </div>
+        </main>
+
+        <script>
+
+            function loadContent(url) {
+                const contentArea = document.getElementById('area-konten-tengah');
+                
+                // Animasi loading sederhana
+                contentArea.style.opacity = '0.5';
+                
+                fetch(url)
+                    .then(response => response.text())
+                    .then(data => {
+                        contentArea.innerHTML = data;
+                        contentArea.style.opacity = '1';
+                    })
+                    .catch(err => {
+                        contentArea.innerHTML = '<p style="padding:20px;">Gagal memuat halaman.</p>';
+                        contentArea.style.opacity = '1';
+                    });
+            }
+
+
+            function tampilkanKonten(menu) {
+                const areaTengah = document.getElementById('area-konten-tengah');
+                
+                if (menu === 'organisasi') {
+                    areaTengah.innerHTML = `
+                        <div class="news-header"><h2><i class="fas fa-sitemap"></i> Struktur Organisasi</h2></div>
+                        <div style="padding:20px; text-align:center;">
+                            <img src="struktur-ipc.png" style="width:100%; border:1px solid #ddd;">
+                            <p style="margin-top:20px;">Berikut adalah susunan pengurus IPC Kabupaten Malang periode 2024-2026.</p>
+                        </div>
+                    `;
+                } 
+                else if (menu === 'anggota') {
+                    areaTengah.innerHTML = `
+                        <div class="news-header"><h2><i class="fas fa-users"></i> Daftar Anggota</h2></div>
+                        <table style="width:100%; border-collapse: collapse; margin-top:20px;">
+                            <tr style="background:#00a651; color:white;">
+                                <th style="padding:10px; border:1px solid #ddd;">No</th>
+                                <th style="padding:10px; border:1px solid #ddd;">Nama</th>
+                                <th style="padding:10px; border:1px solid #ddd;">Gelar</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border:1px solid #ddd; text-align:center;">1</td>
+                                <td style="padding:10px; border:1px solid #ddd;">Bapak A</td>
+                                <td style="padding:10px; border:1px solid #ddd; text-align:center;">MN</td>
+                            </tr>
+                        </table>
+                    `;
+                }
+                else if (menu === 'beranda') {
+                    // Ini untuk mengembalikan ke tampilan berita awal
+                    location.reload(); 
+                }
+            }
+</script>
+
+<script> // Fungsi untuk memuat konten berita secara dinamis
+        function loadContent(url) {
+            const contentArea = document.getElementById('area-konten-tengah');
+            contentArea.innerHTML = '<div style="padding:20px; text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat...</div>';
+
+            fetch(url)
+                .then(response => response.text())
+                .then(data => {
+                    contentArea.innerHTML = data;
+                })
+                .catch(err => {
+                    contentArea.innerHTML = '<p style="padding:20px; color:red;">Gagal memuat konten.</p>';
+                });
+        }
+
+        // Memuat berita utama secara otomatis saat halaman pertama kali dibuka
+        window.onload = function() {
+            loadContent('beritautama.html');
+        };
+</script>
+
+        <a href="https://wa.me/6281347004331?text=Halo%20Admin%20IPC,%20saya%20ingin%20bertanya..." class="wa-float" target="_blank">
+            <i class="fab fa-whatsapp my-float"></i>
+            <span class="wa-text">Tanya Admin</span>
+        </a>
+
+
+            <footer class="site-footer">
+            <div class="container-wide">
+                <div class="footer-grid">
+                    <div class="footer-info">
+                        <h3>IPC KAB. MALANG</h3>
+                        <p>Wadah silaturahmi dan pembinaan pecatur di wilayah Kabupaten Malang. Menjunjung tinggi sportivitas dan kepedulian sesama.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Navigasi Cepat</h4>
+                        <ul>
+                            <li><a href="javascript:void(0)" onclick="loadContent('berita-utama.html')">Beranda Utama</a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('daftar-anggota.html')">Daftar Anggota</a></li>
+                            <li><a href="javascript:void(0)" onclick="loadContent('edukasi.html')">Materi Edukasi</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Ikuti Kami</h4>
+                        <div class="social-box">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Insan Peduli Catur Kabupaten Malang. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>    
+</body>
+</html>
